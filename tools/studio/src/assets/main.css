@@ -1,6 +1,6 @@
 /**
  * BinaryKeyboard Studio 全局样式
- * 开源键盘改键工�?
+ * 开源键盘改键工�?
  */
 
 /* ============================================
@@ -13,34 +13,34 @@
    CSS 变量 - 默认深色主题
 ============================================ */
 :root {
-  /* 背景�?*/
+  /* 背景�?*/
   --c-bg-primary: #0a0d14;
   --c-bg-secondary: #111620;
   --c-bg-tertiary: #181e2c;
   --c-bg-hover: #1e2a3a;
 
-  /* 边框�?*/
+  /* 边框�?*/
   --c-border: #2d3a50;
   --c-border-light: #222d40;
 
-  /* 文字�?*/
+  /* 文字�?*/
   --c-text-primary: #eaf0fa;
   --c-text-secondary: #b0c0d8;
   --c-text-muted: #7088a8;
 
-  /* 主色�?- 深蓝（偏浅） */
+  /* 主色�?- 深蓝（偏浅） */
   --c-accent: #93c5fd;
   --c-accent-light: #bfdbfe;
   --c-accent-soft: rgba(147, 197, 253, 0.15);
   --c-accent-gradient: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%);
 
-  /* 功能�?*/
+  /* 功能�?*/
   --c-success: #4ade80;
   --c-warning: #fbbf24;
   --c-danger: #fb7185;
   --c-info: #60a5fa;
 
-  /* 按键�?*/
+  /* 按键�?*/
   --c-key-bg: #181e2c;
   --c-key-border: #2d3a50;
   --c-key-active-bg: rgba(96, 165, 250, 0.2);
@@ -51,6 +51,8 @@
   --header-height: 60px;
   --sidebar-width: 320px;
   --key-unit: 90px;
+  --key-unit-width: 90px;
+  --key-unit-height: 39px;
   --key-gap: 12px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -99,7 +101,7 @@ body {
 }
 
 /* ============================================
-   滚动�?
+   滚动�?
 ============================================ */
 ::-webkit-scrollbar {
   width: 8px;
@@ -123,7 +125,7 @@ body {
    PrimeVue 主题覆盖
 ============================================ */
 .app-root {
-  /* 背景�?*/
+  /* 背景�?*/
   --p-surface-0: var(--c-bg-primary);
   --p-surface-50: var(--c-bg-secondary);
   --p-surface-100: var(--c-bg-tertiary);
@@ -134,7 +136,7 @@ body {
   --p-surface-600: var(--c-text-secondary);
   --p-surface-700: var(--c-text-primary);
   
-  /* 主色�?*/
+  /* 主色�?*/
   --p-primary-50: color-mix(in srgb, var(--c-accent) 10%, white);
   --p-primary-100: color-mix(in srgb, var(--c-accent) 20%, white);
   --p-primary-200: color-mix(in srgb, var(--c-accent) 40%, white);
@@ -144,7 +146,7 @@ body {
   --p-primary-600: color-mix(in srgb, var(--c-accent) 90%, black);
   --p-primary-700: color-mix(in srgb, var(--c-accent) 80%, black);
   
-  /* 文字�?*/
+  /* 文字�?*/
   --p-text-color: var(--c-text-primary);
   --p-text-muted-color: var(--c-text-muted);
   
@@ -171,7 +173,7 @@ body {
   box-shadow: 0 4px 12px var(--c-key-shadow);
 }
 
-/* 对话�?*/
+/* 对话�?*/
 .p-dialog {
   border-radius: var(--radius-xl) !important;
   border: 1px solid var(--c-border) !important;
@@ -218,7 +220,7 @@ body {
   min-width: 80px;
 }
 
-/* 对话框遮�?*/
+/* 对话框遮�?*/
 .p-dialog-mask {
   background: rgba(0, 0, 0, 0.6) !important;
   backdrop-filter: blur(4px) !important;
@@ -420,7 +422,7 @@ body {
   background: var(--c-accent-soft);
 }
 
-/* 确认对话�?*/
+/* 确认对话�?*/
 .p-confirmdialog {
   max-width: 400px !important;
 }
@@ -607,7 +609,7 @@ body {
 .glow { animation: glow 2s ease-in-out infinite; }
 
 /* ============================================
-   工具�?
+   工具�?
 ============================================ */
 .text-accent { color: var(--c-accent); }
 .text-muted { color: var(--c-text-muted); }
@@ -651,7 +653,7 @@ body {
   color: #b91c1c !important;
 }
 
-/* 浅色模式 - 主按�?(保存配置) */
+/* 浅色模式 - 主按�?(保存配置) */
 [data-theme="light"] .btn-primary {
   background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
   border: none !important;
@@ -689,10 +691,10 @@ body {
 }
 
 /* ============================================
-   响应式设�?
+   响应式设�?
 ============================================ */
 
-/* 宽屏：左侧控制区承载更多内容，减少垂直翻�?*/
+/* 宽屏：左侧控制区承载更多内容，减少垂直翻�?*/
 @media (min-width: 1440px) {
   :root {
     --sidebar-width: 380px;
@@ -710,6 +712,8 @@ body {
   :root {
     --sidebar-width: 240px;
     --key-unit: 72px;
+    --key-unit-width: 72px;
+    --key-unit-height: 32px;
     --key-gap: 8px;
   }
   
@@ -735,12 +739,14 @@ body {
   }
 }
 
-/* 手机横屏 / 小平�?(480px - 768px) */
+/* 手机横屏 / 小平�?(480px - 768px) */
 @media (max-width: 768px) {
   :root {
     --sidebar-width: 100%;
     --header-height: 54px;
     --key-unit: 64px;
+    --key-unit-width: 64px;
+    --key-unit-height: 29px;
     --key-gap: 6px;
   }
   
@@ -811,6 +817,8 @@ body {
 @media (max-width: 480px) {
   :root {
     --key-unit: 56px;
+    --key-unit-width: 56px;
+    --key-unit-height: 25px;
     --key-gap: 5px;
   }
   
@@ -836,7 +844,8 @@ body {
   
   .preview-keys {
     grid-template-columns: repeat(3, 40px);
-    grid-template-rows: repeat(2, 40px);
+    grid-template-rows: repeat(2, 20px);
+    /* grid-template-rows: repeat(2, 40px); */
     gap: 6px;
   }
   
@@ -888,6 +897,12 @@ body {
     padding: 0.75rem;
     display: flex;
     justify-content: center;
+    /* display: grid; */
+    /* 水平：5列，每列 72px */
+    grid-template-columns: repeat(5, 72px);
+    /* 垂直：4行，每行 36px（列为72px的一半） */
+    grid-template-rows: repeat(4, 36px);
+    gap: 8px; /* 按键间距 */
   }
   
   .card-title {
@@ -900,7 +915,7 @@ body {
 }
 
 /* ============================================
-   面板/侧边栏组件通用样式（从 App.vue 提取�?
+   面板/侧边栏组件通用样式（从 App.vue 提取�?
 ============================================ */
 
 .panel {
@@ -930,7 +945,7 @@ body {
   border-color: #93c5fd;
   color: #1d4ed8;
 }
-/* FN 键配�?*/
+/* FN 键配�?*/
 .fn-config {
   display: flex;
   flex-direction: column;

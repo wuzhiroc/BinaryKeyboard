@@ -45,12 +45,12 @@ export interface LayoutDef {
 export const LAYOUT_BASIC: LayoutDef = {
   name: '基础款',
   cols: 3,
-  rows: 2,
+  rows: 4,
   keys: [
     { index: 0, row: 0, col: 0, size: '1u' },
     { index: 1, row: 0, col: 1, size: '1u' },
     { index: 2, row: 0, col: 2, size: '2u-v' }, // 竖向 2u
-    { index: 3, row: 1, col: 0, size: '2u-h' }, // 横向 2u
+    { index: 3, row: 2, col: 0, size: '2u-h' }, // 横向 2u
   ],
 };
 
@@ -63,13 +63,13 @@ export const LAYOUT_BASIC: LayoutDef = {
 export const LAYOUT_FIVE_KEYS: LayoutDef = {
   name: '五键款',
   cols: 3,
-  rows: 2,
+  rows: 4,
   keys: [
     { index: 0, row: 0, col: 0, size: '1u' },
     { index: 1, row: 0, col: 1, size: '1u' },
     { index: 2, row: 0, col: 2, size: '2u-v' }, // 竖向 2u
-    { index: 3, row: 1, col: 0, size: '1u' },
-    { index: 4, row: 1, col: 1, size: '1u' },
+    { index: 3, row: 2, col: 0, size: '1u' },
+    { index: 4, row: 2, col: 1, size: '1u' },
   ],
 };
 
@@ -84,17 +84,17 @@ export const LAYOUT_FIVE_KEYS: LayoutDef = {
  */
 export const LAYOUT_KNOB: LayoutDef = {
   name: '旋钮款',
-  cols: 3,
-  rows: 2,
+  cols: 5,
+  rows: 4,
   hasEncoder: true,
   keys: [
-    { index: 6, row: 0, col: 0, size: '1u', label: '●', type: 'encoder-press' }, // 旋钮按下（+）
-    { index: 4, row: 0, col: 0, size: '1u', label: '↻', type: 'encoder-cw' }, // 旋钮右转（与按下同一位置）
-    { index: 5, row: 0, col: 0, size: '1u', label: '↺', type: 'encoder-ccw' }, // 旋钮左转（与按下同一位置）
-    { index: 0, row: 0, col: 1, size: '1u' }, // 按键0（·）
-    { index: 1, row: 0, col: 2, size: '2u-v' }, // 按键1（|，竖向2u）
-    { index: 2, row: 1, col: 0, size: '1u' }, // 按键2（·）
-    { index: 3, row: 1, col: 1, size: '1u' }, // 按键3（·）
+    { index: 0, row: 2, col: 0, size: '1u', type: 'normal'}, // 按键0（·）
+    { index: 1, row: 1, col: 1, size: '1u' }, // 按键1（·）
+    { index: 2, row: 0, col: 2, size: '1u' }, // 按键2（·）
+    { index: 3, row: 0, col: 3, size: '1u' }, // 按键3（·）
+    { index: 5, row: 2, col: 4, size: '1u', label: '↻', type: 'encoder-cw' }, // 旋钮右转（与按下同一位置）
+    { index: 4, row: 2, col: 4, size: '1u', label: '↺', type: 'encoder-ccw' }, // 旋钮左转（与按下同一位置）
+    { index: 6, row: 2, col: 4, size: '1u', label: '●', type: 'encoder-press' }, // 旋钮按下（+）
   ],
 };
 
@@ -105,15 +105,15 @@ export const LAYOUT_KNOB: LayoutDef = {
  */
 export const LAYOUT_KNOB_LAYER: LayoutDef = {
   name: '旋钮款（层选择）',
-  cols: 3,
-  rows: 2,
+  cols: 5,
+  rows: 4,
   hasEncoder: false,
   keys: [
-    { index: -1, row: 0, col: 0, size: '1u', label: '🎛️', type: 'encoder-press' }, // 旋钮占位（不可点击）
-    { index: 0, row: 0, col: 1, size: '1u' },
-    { index: 1, row: 0, col: 2, size: '2u-v' },
-    { index: 2, row: 1, col: 0, size: '1u' },
-    { index: 3, row: 1, col: 1, size: '1u' },
+    { index: -1, row: 2, col: 4, size: '1u', label: '🎛️', type: 'encoder-press' }, // 旋钮占位（不可点击）
+    { index: 0, row: 2, col: 0, size: '1u' },
+    { index: 1, row: 1, col: 1, size: '1u' },
+    { index: 2, row: 0, col: 2, size: '1u' },
+    { index: 3, row: 0, col: 3, size: '1u' },
   ],
 };
 
@@ -142,7 +142,7 @@ export function getKeyStyle(key: KeyDef, unitSize: number = 72, gap: number = 8)
   const style: Record<string, string> = {};
   
   // 位置
-  style.gridRow = `${key.row + 1} / span ${key.size === '2u-v' ? 2 : 1}`;
+  style.gridRow = `${key.row + 1} / span ${key.size === '2u-v' ? 4 : 2}`;
   style.gridColumn = `${key.col + 1} / span ${key.size === '2u-h' ? 2 : 1}`;
   
   return style;

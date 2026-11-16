@@ -222,18 +222,18 @@ function getWheelName(dir: number): string {
    按键尺寸
 ========================================== */
 .key-1u {
-  width: var(--key-unit);
-  height: var(--key-unit);
+  width: var(--key-unit-width);
+  height: calc(var(--key-unit-height) * 2 + var(--key-gap));
 }
 
 .key-2u-h {
-  width: calc(var(--key-unit) * 2 + var(--key-gap));
-  height: var(--key-unit);
+  width: calc(var(--key-unit-width) * 2 + var(--key-gap));
+  height: calc(var(--key-unit-height) * 2 + var(--key-gap));
 }
 
 .key-2u-v {
-  width: var(--key-unit);
-  height: calc(var(--key-unit) * 2 + var(--key-gap));
+  width: var(--key-unit-width);
+  height: calc(var(--key-unit-height) * 4 + var(--key-gap) * 3);
 }
 
 /* ==========================================

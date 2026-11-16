@@ -133,7 +133,7 @@ function getLayerIndex(keyIndex: number): number {
 
 function getKeyStyle(key: LayoutDef['keys'][number]) {
   return {
-    gridRow: `${key.row + 1} / span ${key.size === '2u-v' ? 2 : 1}`,
+    gridRow: `${key.row + 1} / span ${key.size === '2u-v' ? 4 : 2}`,
     gridColumn: `${key.col + 1} / span ${key.size === '2u-h' ? 2 : 1}`,
   };
 }
@@ -301,6 +301,8 @@ function getKeyTitle(key: LayoutDef['keys'][number]): string {
 
 .layer-key-mini.key-1u {
   aspect-ratio: 1;
+  min-width: 30px;
+  min-height: 30px;
 }
 
 .layer-key-mini.key-2u-h {

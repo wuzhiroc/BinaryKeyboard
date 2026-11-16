@@ -72,8 +72,8 @@ const encoderIndices = computed(() => {
 const gridStyle = computed(() => {
   const l = layout.value;
   return {
-    gridTemplateColumns: `repeat(${l.cols}, var(--key-unit))`,
-    gridTemplateRows: `repeat(${l.rows}, var(--key-unit))`,
+    gridTemplateColumns: `repeat(${l.cols}, var(--key-unit-width))`,
+    gridTemplateRows: `repeat(${l.rows}, var(--key-unit-height))`,
     gap: 'var(--key-gap)',
   };
 });
