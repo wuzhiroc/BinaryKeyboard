@@ -128,13 +128,13 @@ typedef struct
 #define KBD_FN_BOOT_PORT GPIO_PORT_B
 #define KBD_FN_BOOT_PIN GPIO_Pin_22
 
-/* FN1: PA4 */
+/* FN1: PA5 */
 #define KBD_FN1_PORT GPIO_PORT_A
-#define KBD_FN1_PIN GPIO_Pin_4
+#define KBD_FN1_PIN GPIO_Pin_5
 
-/* FN2: PA5 */
+/* FN2: PA4 */
 #define KBD_FN2_PORT GPIO_PORT_A
-#define KBD_FN2_PIN GPIO_Pin_5
+#define KBD_FN2_PIN GPIO_Pin_4
 
 /** @} */
 
@@ -234,8 +234,7 @@ typedef struct
 #define KBD_LOGICAL_TO_PHYSICAL_MAP {2, 3, 4, 1, 0}
 #define KBD_LAYER_TO_KEY_MAP {0, 1, 2, 3, 4}
 #elif defined(KBD_LAYOUT_KNOB)
-/* PCB chain order: swap the K1/K2 and K3/K4 logical pairs. */
-#define KBD_LOGICAL_TO_PHYSICAL_MAP {2, 3, 1, 0}
+#define KBD_LOGICAL_TO_PHYSICAL_MAP {3, 2, 1, 0}
 #define KBD_LAYER_TO_KEY_MAP {0, 1, 2, 3}
 #endif
 
